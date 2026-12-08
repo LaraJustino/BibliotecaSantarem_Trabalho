@@ -1,6 +1,8 @@
 package trabalhopratico;
 
-public class Emprestimo {
+import java.io.Serializable;
+
+public class Emprestimo implements Serializable {
 	public final int ACTIVO =0;
 	public final int CONCLUIDO =1;
 	public final String descEstado[]={"Ativo","Concluído"}; //Descição dos estados
