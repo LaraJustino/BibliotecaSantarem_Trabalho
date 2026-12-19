@@ -27,6 +27,7 @@ public class Biblioteca {
 		carregarDadosLivros(); // Carregar dados dos Livros
 
 		carregarDadosEmprestimos(); // Carregar dados dos Empréstimos
+
 		//Completar
 		ler.close();
 	}
@@ -60,6 +61,7 @@ public class Biblioteca {
 			println("1 - Registar Emprestimo");
 			println("2 - Devolver Livro");
 			println("3 - Listar Emprestimos");
+			println("4 - Remover Emprestimo");
 			println("0 - Voltar");
 			print("Escolha uma opcao: "); // print(...) mantem o cursor na mesma linha
 
@@ -76,6 +78,9 @@ public class Biblioteca {
 					break;
 				case 3:
 					listarEmprestimos();
+					break;
+				case 4:
+					removerEmprestimo();
 					break;
 				case 0:
 					println("A voltar ao menu anterior...");
@@ -113,7 +118,7 @@ public class Biblioteca {
 
 		// 3. Cria o objeto Emprestimo e preenche os respetivos campos
 		Emprestimo novo = new Emprestimo();
-		novo.EmprestimoId = nEmprestimos + 1; // Atribui um ID sequencial simples
+		novo.EmprestimoId = gerarIdEmprestimo(); // ID unico: maior existente + 1
 		novo.utilizadorId = userId; // Guarda o ID do utilizador que requisitou o livro
 		novo.isbn13Livro = isbn13; // Guarda o ISBN-13 do livro emprestado
 		novo.dataEmprestimo = dataEmp; // Guarda a data em que o emprestimo começou
@@ -208,6 +213,50 @@ public class Biblioteca {
 		e.estado = e.CONCLUIDO;
 		guardarDados(ficheiroEmprestimos, emprestimos);
 		println("Livro devolvido! Emprestimo " + id + " concluido.");
+	}
+
+	// Devolve o proximo ID livre: o maior ID existente + 1 (ou 1 se nao houver emprestimos)
+	private static int gerarIdEmprestimo() {
+		int maior = 0; // com o array vazio, o primeiro ID sera 0 + 1 = 1
+		for (int i = 0; i < nEmprestimos; i++) {
+			if (emprestimos[i].EmprestimoId > maior) {
+				maior = emprestimos[i].EmprestimoId; // guarda o maior ID visto ate agora
+			}
+		}
+		return maior + 1;
+	}
+
+	// Remove um emprestimo do array (e do ficheiro), juntando os restantes sem deixar buracos
+	private static void removerEmprestimo() {
+		// 1. Sem emprestimos nao ha nada para remover
+		if (nEmprestimos == 0) {
+			println("Nao existem emprestimos registados.");
+			return;
+		}
+
+		// 2. Le o ID e procura a posicao no array
+		print("ID do emprestimo a remover: ");
+		int id = ler.nextInt();
+		ler.nextLine(); // limpa o Enter pendente
+
+		int pos = procurarEmprestimo(id);
+		if (pos == -1) {
+			println("Emprestimo nao encontrado!");
+			return;
+		}
+
+		// 3. Puxa cada elemento seguinte uma posicao para tras, a comecar na posicao removida
+		for (int i = pos; i < nEmprestimos - 1; i++) {
+			emprestimos[i] = emprestimos[i + 1];
+		}
+
+		// 4. O ultimo elemento ficou repetido: apaga-o e diminui o contador
+		emprestimos[nEmprestimos - 1] = null;
+		nEmprestimos--;
+
+		// 5. Guarda no ficheiro e avisa o utilizador
+		guardarDados(ficheiroEmprestimos, emprestimos);
+		println("Emprestimo " + id + " removido.");
 	}
 	
 	
