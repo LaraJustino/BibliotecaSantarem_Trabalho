@@ -2,9 +2,12 @@ package trabalhopratico;
 
 import java.util.Scanner;
 
+import static trabalhopratico.menuLivros.*;
+
 public class Main {
     public static void main(String[] args) {
 
+        menuLivros.carregar();
         // this is a comment
         Scanner scanner =  new Scanner(System.in);
 
@@ -118,19 +121,19 @@ public class Main {
 
             if(SubOpcao == 1)
             {
-
+                novoLivro();
             }
             else if(SubOpcao == 2) {
-
+                editarLivro();
             }
             else if(SubOpcao == 3){
-
+                removerLivro();
             }
             else if(SubOpcao == 4){
-
+                menuListagens();
             }
             else if(SubOpcao == 5){
-
+                return;
             }
             else{
                 while (SubOpcao != 1 && SubOpcao != 2 && SubOpcao != 3 && SubOpcao != 4) {
