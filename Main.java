@@ -8,7 +8,8 @@ public class Main {
     public static void main(String[] args) {
 
         menuLivros.carregar();
-        // this is a comment
+        menuUtilizador.carregar();
+
         Scanner scanner =  new Scanner(System.in);
 
         System.out.println("**************************************");
@@ -41,22 +42,18 @@ public class Main {
             System.out.println("Opção: ");
             int SubOpcao = scanner.nextInt();
 
-                if(SubOpcao == 1)
-                {
-
-                }
-                else if(SubOpcao == 2) {
-
-                }
-                else if(SubOpcao == 3){
-
-                }
-                else if(SubOpcao == 4){
-
-                }
-                else if(SubOpcao == 5){
-
-                }
+            if (SubOpcao == 1) {
+                menuUtilizador.novoUtilizador();
+            }
+            else if (SubOpcao == 2) {
+                menuUtilizador.editarUtilizador();
+            }
+            else if (SubOpcao == 3) {
+                menuUtilizador.removerUtilizador();
+            }
+            else if (SubOpcao == 4) {
+                menuUtilizador.menuListagens();
+            }
                 else{
                     while (SubOpcao != 1 && SubOpcao != 2 && SubOpcao != 3 && SubOpcao != 4) {
                         System.out.println("Não inseriu uma opção válida. Por favor selecione uma opção correta:");
