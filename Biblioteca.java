@@ -4,20 +4,20 @@ import java.io.IOException;
 import java.util.Scanner;
 
 public class Biblioteca {
-	private static final int DBSIZE=1000; 	// número máximo de registos para os arrays
+	private static final int DBSIZE=1000; 	// nï¿½mero mï¿½ximo de registos para os arrays
 	private static Emprestimo[] emprestimos= new Emprestimo[DBSIZE];	// Array de Emprestimos
 	private static Utilizador[] utilizadores= new Utilizador[DBSIZE];	// Array de Utilizadores
 	private static Livro[] livros= new Livro[DBSIZE];		// Array de Livros
-	private static int nLivros=0;	    // número de livros no array de livros
-	private static int nUtilizadores=0;	// número de utilizadores no array de utilizadores 
+	private static int nLivros=0;	    // nï¿½mero de livros no array de livros
+	private static int nUtilizadores=0;	// nï¿½mero de utilizadores no array de utilizadores 
 	private static int nEmprestimos=0;  // numero de emprestimos no array de emprestimos
 	private static String ficheiroLivros="src//nome_do_package//livros.data"; 	// nome do ficheiro dos livros
 	private static String ficheiroEmprestimos="src//nome_do_package//emprestimos.data"; 	// nome do ficheiro dos emprestimos
 	private static String ficheiroUtilizadores="src//nome_do_package//utilizadores.data"; 	// nome do ficheiro dos utilizadores
 	
-	// ANTENÇÂO: no caminho do ficheiro devem indicar o nome do packege que criou para o trabalho
+	// ANTENï¿½ï¿½O: no caminho do ficheiro devem indicar o nome do packege que criou para o trabalho
 	// em caso de problemas usar o caminho src//nome_do.ficheiro.data
-	// Enquanto não forem criados os ficheiros, poderá aparecer uma mensagem de erro de leitura do ficheiro
+	// Enquanto nï¿½o forem criados os ficheiros, poderï¿½ aparecer uma mensagem de erro de leitura do ficheiro
 	
 	private static Scanner ler= new Scanner(System.in); 
 	
@@ -48,13 +48,13 @@ public class Biblioteca {
 		
 		livros=(Livro[])FileUtils.lerFicheiro(ficheiroLivros); // carregar os livros em ficheiro
 	    
-		// se o ficheiro não for encontrado (livros==null) inicializar o array e o total de livros
+		// se o ficheiro nï¿½o for encontrado (livros==null) inicializar o array e o total de livros
 		if(livros==null){
-			livros= new livros[DBSIZE];
+			livros= new Livro[DBSIZE];
 			nLivros=0;
 			return;
 		}
-		// se o ficheiro for encontrado é necessário saber quantos registos existem no array
+		// se o ficheiro for encontrado ï¿½ necessï¿½rio saber quantos registos existem no array
 		nLivros=0;  
 		while(livros[nLivros]!=null && nLivros<livros.length)nLivros++;
 	}
@@ -71,13 +71,13 @@ public class Biblioteca {
 	
 	  
 
-	// Formata Strings. Função útil para as listagens:
-	// Parâmetros-> umaString: 	 string a formatar
-	//				tamanho: 	 Tamanho que a string formatada deverá ter
+	// Formata Strings. Funï¿½ï¿½o ï¿½til para as listagens:
+	// Parï¿½metros-> umaString: 	 string a formatar
+	//				tamanho: 	 Tamanho que a string formatada deverï¿½ ter
 	//				alinhamento: 'E' ->esquerda; 'D'-> direita; 'C'--> centro
-	//				espacador: 	 caracter que preencherá os espaços adicionados
+	//				espacador: 	 caracter que preencherï¿½ os espaï¿½os adicionados
 	//
-	//Exemplo:      formatStr("Olá", 10, 'D', '.');
+	//Exemplo:      formatStr("Olï¿½", 10, 'D', '.');
 	//resultado:    ".......Ola"
 	private static String formatStr(String umaString, int tamanho, char alinhamento,char espacador){
 		int ts= umaString.length();
@@ -98,11 +98,11 @@ public class Biblioteca {
 	private static void println(String str){System.out.println(str);}
 	private static void print(String str){System.out.print(str);}
 	
-	// imprime n linhas dem branco, especificadas por parâmetro de entrada
-	// Parâmetros-> linhas: Número de linhas em branco a imprimir
+	// imprime n linhas dem branco, especificadas por parï¿½metro de entrada
+	// Parï¿½metros-> linhas: Nï¿½mero de linhas em branco a imprimir
 	private static void printBlank(int linhas){for(int i=0; i<linhas; i++)System.out.println("");}
 	
-	// Limpa a consola. (Só funciona na linha de comandos windows ou terminal linux
+	// Limpa a consola. (Sï¿½ funciona na linha de comandos windows ou terminal linux
 	private static void cls(){
 		try {
 		      final String os = System.getProperty("os.name");
@@ -119,8 +119,8 @@ public class Biblioteca {
 	
 	// ------------------------------------------------------------------------------
 	
-	// Faz uma pausa e envia uma mensagem. Avança quando o enter é pressionado
-	// Parâmetros-> msg: mensagem a enviar
+	// Faz uma pausa e envia uma mensagem. Avanï¿½a quando o enter ï¿½ pressionado
+	// Parï¿½metros-> msg: mensagem a enviar
 	private static void pause(String msg){
 		System.out.println(msg);
 		try {
