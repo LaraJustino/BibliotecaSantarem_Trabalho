@@ -12,7 +12,7 @@ public class Biblioteca {
 	private static int nUtilizadores=0;	// n�mero de utilizadores no array de utilizadores 
 	private static int nEmprestimos=0;  // numero de emprestimos no array de emprestimos
 	private static String ficheiroLivros="src//nome_do_package//livros.data"; 	// nome do ficheiro dos livros
-	private static String ficheiroEmprestimos="src//nome_do_package//emprestimos.data"; 	// nome do ficheiro dos emprestimos
+	private static String ficheiroEmprestimos="emprestimos.data"; 	// nome do ficheiro dos emprestimos
 	private static String ficheiroUtilizadores="src//nome_do_package//utilizadores.data"; 	// nome do ficheiro dos utilizadores
 	
 	// ANTEN��O: no caminho do ficheiro devem indicar o nome do packege que criou para o trabalho
