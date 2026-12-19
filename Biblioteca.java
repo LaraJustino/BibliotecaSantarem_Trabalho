@@ -72,10 +72,10 @@ public class Biblioteca {
 					registarEmprestimo(); // chama o metodo que cria e guarda um novo empréstimo
 					break; // Impede que a execucao continue para o case 2
 				case 2:
-					println("-> Devolver Livro (a implementar depois)");
+					devolverLivro();
 					break;
 				case 3:
-					println("-> Listar Emprestimos (a implementar depois)");
+					listarEmprestimos();
 					break;
 				case 0:
 					println("A voltar ao menu anterior...");
@@ -128,7 +128,87 @@ public class Biblioteca {
 		guardarDados(ficheiroEmprestimos, emprestimos);
 		println("Emprestimo registado com sucesso! ID: " + novo.EmprestimoId);
 	}
-	
+
+
+
+	// Lista todos os emprestimos guardados no array "emprestimos"
+	private static void listarEmprestimos() {
+		// 1. Se nao ha nenhum emprestimo, avisa e sai logo
+		if (nEmprestimos == 0) {
+			println("Nao existem emprestimos registados.");
+			return;
+		}
+
+		// 2. Cabecalho da tabela (formatStr alinha cada coluna a esquerda com espacos)
+		println("");
+		println(formatStr("ID", 6, 'E', ' ')
+				+ formatStr("Utilizador", 12, 'E', ' ')
+				+ formatStr("ISBN-13", 16, 'E', ' ')
+				+ formatStr("Emprestimo", 12, 'E', ' ')
+				+ formatStr("Entrega", 12, 'E', ' ')
+				+ "Estado");
+		println("----------------------------------------------------------------------");
+
+		// 3. Percorre so as posicoes preenchidas do array (0 ate nEmprestimos - 1)
+		for (int i = 0; i < nEmprestimos; i++) {
+			Emprestimo e = emprestimos[i]; // atalho para nao repetir emprestimos[i] em cada linha
+
+			// "" + numero converte o numero em texto, porque formatStr so recebe Strings
+			println(formatStr("" + e.EmprestimoId, 6, 'E', ' ')
+					+ formatStr("" + e.utilizadorId, 12, 'E', ' ')
+					+ formatStr("" + e.isbn13Livro, 16, 'E', ' ')
+					+ formatStr(e.dataEmprestimo, 12, 'E', ' ')
+					+ formatStr(e.dataEntrega, 12, 'E', ' ')
+					+ e.descEstado[e.estado]); // descEstado[0] = "Ativo", descEstado[1] = "Concluído"
+		}
+
+		// 4. Espera pelo Enter antes de voltar ao menu
+		print("\nPrima enter para continuar...");
+		ler.nextLine();
+	}
+
+	// Procura um emprestimo pelo ID. Devolve a posicao no array, ou -1 se nao existir
+	private static int procurarEmprestimo(int id) {
+		for (int i = 0; i < nEmprestimos; i++) {
+			if (emprestimos[i].EmprestimoId == id) {
+				return i; // encontrou: devolve logo a posicao e termina o metodo
+			}
+		}
+		return -1; // chegou ao fim sem encontrar: -1 significa "nao existe"
+	}
+
+	// Marca um emprestimo como concluido (o livro foi entregue)
+	private static void devolverLivro() {
+		// 1. Sem emprestimos nao ha nada para devolver
+		if (nEmprestimos == 0) {
+			println("Nao existem emprestimos registados.");
+			return;
+		}
+
+		// 2. Le o ID do emprestimo que o utilizador quer concluir
+		print("ID do emprestimo a concluir: ");
+		int id = ler.nextInt();
+		ler.nextLine(); // limpa o Enter que ficou no buffer
+
+		// 3. Procura o emprestimo no array
+		int pos = procurarEmprestimo(id);
+		if (pos == -1) {
+			println("Emprestimo nao encontrado!");
+			return;
+		}
+
+		// 4. "e" e uma referencia para o mesmo objeto que esta no array (nao e uma copia)
+		Emprestimo e = emprestimos[pos];
+		if (e.estado == e.CONCLUIDO) {
+			println("Este emprestimo ja foi concluido.");
+			return;
+		}
+
+		// 5. Altera o estado e guarda no ficheiro
+		e.estado = e.CONCLUIDO;
+		guardarDados(ficheiroEmprestimos, emprestimos);
+		println("Livro devolvido! Emprestimo " + id + " concluido.");
+	}
 	
 	
 	
