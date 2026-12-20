@@ -82,6 +82,9 @@ public class Biblioteca {
 			println("3 - Listar Emprestimos");
 			println("4 - Remover Emprestimo");
 			println("5 - Listar Emprestimos por Data");
+			println("6 - Listar Emprestimos por Utilizador");
+			println("7 - Listar Emprestimos por Estado");
+			println("8 - Listar Emprestimos por Codigo Postal");
 			println("0 - Voltar");
 			print("Escolha uma opcao: "); // print(...) mantem o cursor na mesma linha
 
@@ -104,6 +107,15 @@ public class Biblioteca {
 					break;
 				case 5:
 					listarEmprestimosPorData();
+					break;
+				case 6:
+					listarEmprestimosPorUtilizador();
+					break;
+				case 7:
+					listarEmprestimosPorEstado();
+					break;
+				case 8:
+					listarEmprestimosPorCodigoPostal();
 					break;
 				case 0:
 					println("A voltar ao menu anterior...");
@@ -132,6 +144,22 @@ public class Biblioteca {
 		long isbn13 = ler.nextLong(); // Usa "long" porque um ISBN-13 ultrapassa o valor maximo de "int"
 		ler.nextLine();
 
+		// Confirma que o utilizador e o livro existem e que o livro esta disponivel
+		if (menuUtilizador.procurarUtilizador(userId) < 0) {
+			println("Utilizador nao encontrado!");
+			return;
+		}
+		int posLivro = menuLivros.procurarLivro(isbn13);
+		if (posLivro < 0) {
+			println("Livro nao encontrado!");
+			return;
+		}
+		Livro livro = menuLivros.livros[posLivro];
+		if (livro.estado != livro.DISPONIVEL) {
+			println("Este livro nao esta disponivel: " + livro.descEstado[livro.estado]);
+			return;
+		}
+
 		print("Data de emprestimo: ");
 		String dataEmp = ler.nextLine();
 
@@ -153,6 +181,9 @@ public class Biblioteca {
 
 		// 5. Guarda o array atualizado no ficheiro através da função utilitaria
 		guardarDados(ficheiroEmprestimos, emprestimos);
+		// O livro passa a "Em Servico" (emprestado)
+		livro.estado = livro.SERVICO;
+		menuLivros.guardar();
 		println("Emprestimo registado com sucesso! ID: " + novo.EmprestimoId);
 	}
 
@@ -226,6 +257,85 @@ public class Biblioteca {
 	}
 
 
+	// Poe o livro com este ISBN outra vez "Disponivel" (se existir e estiver em servico)
+	private static void libertarLivro(long isbn) {
+		int pos = menuLivros.procurarLivro(isbn);
+		if (pos >= 0) {
+			Livro l = menuLivros.livros[pos];
+			if (l.estado == l.SERVICO) {
+				l.estado = l.DISPONIVEL;
+				menuLivros.guardar();
+			}
+		}
+	}
+
+	// Lista so os emprestimos de um utilizador
+	private static void listarEmprestimosPorUtilizador() {
+		print("ID do utilizador: ");
+		int id = ler.nextInt();
+		ler.nextLine(); // limpa o Enter pendente
+
+		// Array auxiliar para guardar so os que passam no filtro
+		Emprestimo[] filtrados = new Emprestimo[nEmprestimos];
+		int n = 0;
+		for (int i = 0; i < nEmprestimos; i++) {
+			if (emprestimos[i].utilizadorId == id) {
+				filtrados[n] = emprestimos[i];
+				n++;
+			}
+		}
+		imprimirEmprestimos(filtrados, n);
+	}
+
+	// Lista so os emprestimos num dado estado (0 = Ativo, 1 = Concluido)
+	private static void listarEmprestimosPorEstado() {
+		print("Estado (0 - Ativo, 1 - Concluido): ");
+		int estado = ler.nextInt();
+		ler.nextLine();
+		if (estado != 0 && estado != 1) {
+			println("Estado invalido!");
+			return;
+		}
+
+		Emprestimo[] filtrados = new Emprestimo[nEmprestimos];
+		int n = 0;
+		for (int i = 0; i < nEmprestimos; i++) {
+			if (emprestimos[i].estado == estado) {
+				filtrados[n] = emprestimos[i];
+				n++;
+			}
+		}
+		imprimirEmprestimos(filtrados, n);
+	}
+
+	// Devolve o codigo postal do utilizador com este ID (ou 0 se o utilizador nao existir)
+	private static int codPostalDoUtilizador(int utilizadorId) {
+		int pos = menuUtilizador.procurarUtilizador(utilizadorId);
+		if (pos < 0) {
+			return 0;
+		}
+		return menuUtilizador.utilizadores[pos].codPostal;
+	}
+
+	// Lista so os emprestimos de utilizadores com um dado codigo postal
+	private static void listarEmprestimosPorCodigoPostal() {
+		print("Codigo postal (7 digitos, ex: 2000123): ");
+		// remove o hifen (se o utilizador o escrever) e espacos, para comparar so os digitos
+		String procurado = ler.nextLine().replace("-", "").trim();
+
+		Emprestimo[] filtrados = new Emprestimo[nEmprestimos];
+		int n = 0;
+		for (int i = 0; i < nEmprestimos; i++) {
+			// o emprestimo so guarda o ID do utilizador: vamos buscar o codigo postal dele
+			String cp = "" + codPostalDoUtilizador(emprestimos[i].utilizadorId);
+			if (cp.equals(procurado)) {
+				filtrados[n] = emprestimos[i];
+				n++;
+			}
+		}
+		imprimirEmprestimos(filtrados, n);
+	}
+
 	// Procura um emprestimo pelo ID. Devolve a posicao no array, ou -1 se nao existir
 	private static int procurarEmprestimo(int id) {
 		for (int i = 0; i < nEmprestimos; i++) {
@@ -266,6 +376,7 @@ public class Biblioteca {
 		// 5. Altera o estado e guarda no ficheiro
 		e.estado = e.CONCLUIDO;
 		guardarDados(ficheiroEmprestimos, emprestimos);
+		libertarLivro(e.isbn13Livro); // o livro volta a ficar disponivel
 		println("Livro devolvido! Emprestimo " + id + " concluido.");
 	}
 
@@ -297,6 +408,12 @@ public class Biblioteca {
 		if (pos == -1) {
 			println("Emprestimo nao encontrado!");
 			return;
+		}
+
+		// Se o emprestimo ainda estava ativo, o livro volta a ficar disponivel
+		Emprestimo removido = emprestimos[pos];
+		if (removido.estado == removido.ACTIVO) {
+			libertarLivro(removido.isbn13Livro);
 		}
 
 		// 3. Puxa cada elemento seguinte uma posicao para tras, a comecar na posicao removida
