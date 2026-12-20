@@ -189,16 +189,17 @@
         // LISTAGENS
         // =====================================================================
         static void menuListagens() {
-            System.out.println("1 - Listagem simples (ordenada por ID)");
+            System.out.println("1 - Listagem simples (ordenada por nome)");
             System.out.println("2 - Filtrar por nome");
             System.out.println("3 - Filtrar por localidade");
-            System.out.println("4 - Voltar");
+            System.out.println("4 - Filtrar por codigo postal");
+            System.out.println("5 - Voltar");
             int op = menuLivros.lerInt("Opção: ");
 
-            if (op == 4) {
+            if (op == 5) {
                 return;
             }
-            if (op < 1 || op > 3) {
+            if (op < 1 || op > 4) {
                 System.out.println("Opção inválida!");
                 return;
             }
@@ -226,13 +227,16 @@
                     case 3:
                         ok = u.localidade.toLowerCase().contains(filtro);
                         break;
+                    case 4:
+                        ok = String.valueOf(u.codPostal).contains(filtro.replace("-", ""));
+                        break;
                 }
                 if (ok) {
                     idx[n++] = i;
                 }
             }
 
-            ordenarPorId(idx, n);
+            ordenarPorNome(idx, n);
             System.out.println();
             mostrarCabecalho();
             for (int i = 0; i < n; i++) {
@@ -245,11 +249,13 @@
             menuLivros.pause();
         }
 
-        /** Bubble sort sobre o vetor de posições, por ID. */
-        static void ordenarPorId(int[] idx, int n) {
+        /** Bubble sort sobre o vetor de posicoes, por nome (sem distinguir maiusculas). */
+        static void ordenarPorNome(int[] idx, int n) {
             for (int i = 0; i < n - 1; i++) {
                 for (int j = 0; j < n - 1 - i; j++) {
-                    if (utilizadores[idx[j]].utilizadorId > utilizadores[idx[j + 1]].utilizadorId) {
+                    String a = utilizadores[idx[j]].nome.toLowerCase();
+                    String b = utilizadores[idx[j + 1]].nome.toLowerCase();
+                    if (a.compareTo(b) > 0) {
                         int tmp = idx[j];
                         idx[j] = idx[j + 1];
                         idx[j + 1] = tmp;
