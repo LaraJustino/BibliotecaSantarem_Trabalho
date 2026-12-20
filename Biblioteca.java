@@ -11,9 +11,9 @@ public class Biblioteca {
 	private static int nLivros = 0;        // n�mero de livros no array de livros
 	private static int nUtilizadores = 0;    // n�mero de utilizadores no array de utilizadores
 	private static int nEmprestimos = 0;  // numero de emprestimos no array de emprestimos
-	private static String ficheiroLivros = "src//nome_do_package//livros.data";    // nome do ficheiro dos livros
-	private static String ficheiroEmprestimos = "src//nome_do_package//emprestimos.data";    // nome do ficheiro dos emprestimos
-	private static String ficheiroUtilizadores = "src//nome_do_package//utilizadores.data";    // nome do ficheiro dos utilizadores
+	private static String ficheiroLivros = "livros.data";
+	private static String ficheiroEmprestimos = "emprestimos.data";
+	private static String ficheiroUtilizadores = "utilizadores.data";
 
 	// ANTEN��O: no caminho do ficheiro devem indicar o nome do packege que criou para o trabalho
 	// em caso de problemas usar o caminho src//nome_do.ficheiro.data
@@ -45,9 +45,28 @@ public class Biblioteca {
 
 		// se o ficheiro for encontrado e necessario saber quantos registos existem no array
 		nEmprestimos = 0;
-		while (emprestimos[nEmprestimos] != null && nEmprestimos < emprestimos.length) {
+		while (nEmprestimos < emprestimos.length && emprestimos[nEmprestimos] != null) {
 			nEmprestimos++;
 		}
+	}
+
+	// --- Pontes para o Main.java (evita mexer na visibilidade interna) ---
+	public static void configurarFicheiros(String livrosPath, String utilizadoresPath, String emprestimosPath) {
+		ficheiroLivros = livrosPath;
+		ficheiroUtilizadores = utilizadoresPath;
+		ficheiroEmprestimos = emprestimosPath;
+	}
+
+	public static void carregarDadosEmprestimosPublico() {
+		carregarDadosEmprestimos();
+	}
+
+	public static void menuEmprestimosPublico() {
+		menuEmprestimos();
+	}
+
+	public static Emprestimo[] getEmprestimosArray() {
+		return emprestimos;
 	}
 
 

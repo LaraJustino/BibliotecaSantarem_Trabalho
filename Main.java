@@ -5,10 +5,31 @@ import java.util.Scanner;
 import static trabalhopratico.menuLivros.*;
 
 public class Main {
+    private static void sincronizarEmprestimos() {
+        menuLivros.emprestimos = Biblioteca.getEmprestimosArray();
+    }
+
+    private static int lerOpcaoInt(Scanner scanner) {
+        while (!scanner.hasNextInt()) {
+            scanner.nextLine();
+            System.out.print("Introduza um número válido: ");
+        }
+        int val = scanner.nextInt();
+        scanner.nextLine();
+        return val;
+    }
+
     public static void main(String[] args) {
+
+
+        menuLivros.ficheiroLivros = "livros.data";
+        menuUtilizador.ficheiroUtilizadores = "utilizadores.data";
+        Biblioteca.configurarFicheiros("livros.data", "utilizadores.data", "emprestimos.data");
 
         menuLivros.carregar();
         menuUtilizador.carregar();
+        Biblioteca.carregarDadosEmprestimosPublico();
+        sincronizarEmprestimos();
 
         Scanner scanner =  new Scanner(System.in);
 
